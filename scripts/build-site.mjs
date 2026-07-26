@@ -342,7 +342,14 @@ for (const [index, icon] of metadata.icons.entries()) {
           <div><dt>License</dt><dd><a href="${licenseUrl}">CC BY 4.0</a></dd></div>
         </dl>
         <div class="actions">
-          <a class="button button--dark" href="${local(`assets/illustration/${icon.id}.svg`)}" download>Download SVG</a>
+          <button
+            class="button button--dark button--copy"
+            type="button"
+            data-copy-svg="${local(`assets/illustration/${icon.id}.svg`)}"
+            aria-label="Copy ${escapeHtml(icon.name)} SVG as a vector"
+            aria-live="polite"
+          >Copy SVG</button>
+          <a class="button" href="${local(`assets/illustration/${icon.id}.svg`)}" download>Download SVG</a>
           <a class="button" href="${emojiLocal(`assets/emoji-png/512/${icon.id}.png`)}" download>Download PNG</a>
         </div>
       </div>
